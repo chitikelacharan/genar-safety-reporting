@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAR — AI-Powered Regulatory Safety Reporting System</title>
+    <meta name="description" content="AI-powered regulatory safety reporting platform transforming raw ICSR safety data into verified, evidence-backed PADER reports.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Top Navigation Header -->
+        <header id="main-header">
+            <div class="header-brand">
+                <div class="brand-logo">
+                    <span class="logo-symbol">🛡️</span>
+                </div>
+                <div class="brand-text">
+                    <h1>GenAR <span class="badge-v0">v1.0</span></h1>
+                    <p class="brand-sub">AI Regulatory Safety Reporting System &bull; PADER</p>
+                </div>
+            </div>
+
+            <div class="header-badges">
+                <div class="status-pill" id="dataset-status-pill">
+                    <span class="dot yellow"></span>
+                    <span id="dataset-status-text">Dataset Loading...</span>
+                </div>
+                <div class="status-pill" id="llm-status-pill">
+                    <span class="dot green"></span>
+                    <span id="llm-status-text">Deterministic Mode</span>
+                </div>
+                <div class="status-pill period-pill" id="period-status-pill">
+                    <span class="icon">📅</span>
+                    <span id="period-status-text">2024-12-27 to 2025-12-26</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-re-eval" onclick="runEvaluation()">
+                    <span>🧪 Run Eval</span>
+                </button>
+                <button class="btn btn-primary btn-sm" id="btn-generate-report-header" onclick="generateReport()">
+                    <span>⚡ Generate Report</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Navigation Tabs -->
+        <nav id="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                <span class="tab-icon">📊</span> Dashboard
+            </button>
+            <button class="nav-tab" data-tab="analytics" onclick="switchTab('analytics')">
+                <span class="tab-icon">📈</span> Analytics & Charts
+            </button>
+            <button class="nav-tab" data-tab="data-explorer" onclick="switchTab('data-explorer')">
+                <span class="tab-icon">🔍</span> Data Explorer
+            </button>
+            <button class="nav-tab" data-tab="evidence-store" onclick="switchTab('evidence-store')">
+                <span class="tab-icon">🔗</span> Evidence Store
+            </button>
+            <button class="nav-tab" data-tab="report-generator" onclick="switchTab('report-generator')">
+                <span class="tab-icon">✍️</span> Review & Validate
+            </button>
+            <button class="nav-tab" data-tab="final-report" onclick="switchTab('final-report')">
+                <span class="tab-icon">📄</span> Final PADER Report
+            </button>
+            <button class="nav-tab" data-tab="evaluation" onclick="switchTab('evaluation')">
+                <span class="tab-icon">✅</span> Evaluation Scorecard
+            </button>
+            <button class="nav-tab" data-tab="prompts" onclick="switchTab('prompts')">
+                <span class="tab-icon">🧠</span> Prompt Inspector
+            </button>
+        </nav>
+
+        <!-- Tab Content Containers -->
+        <main id="tab-content">
+            
+            <!-- 1. DASHBOARD TAB -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-total-cases">
+                        <div class="kpi-icon">📁</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Total Unique Cases</span>
+                            <span class="kpi-value" id="kpi-cases-val">1,024</span>
+                            <span class="kpi-sub">From 1,068 reaction rows</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card danger" id="kpi-serious-cases">
+                        <div class="kpi-icon">⚠️</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Serious Cases</span>
+                            <span class="kpi-value" id="kpi-serious-val">1,023</span>
+                            <span class="kpi-sub">99.9% of unique cases</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card success" id="kpi-non-serious-cases">
+                        <div class="kpi-icon">ℹ️</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Non-Serious Cases</span>
+                            <span class="kpi-value" id="kpi-nonserious-val">1</span>
+                            <span class="kpi-sub">0.1% of unique cases</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card warning" id="kpi-alert-cases">
+                        <div class="kpi-icon">🚨</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">15-Day Expedited Alerts</span>
+                            <span class="kpi-value" id="kpi-alerts-val">1,023</span>
+                            <span class="kpi-sub">Met expedite criteria</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card info" id="kpi-top-rxn">
+                        <div class="kpi-icon">💊</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Top Reported Reaction</span>
+                            <span class="kpi-value kpi-text-val" id="kpi-toprxn-val">Acute kidney injury</span>
+                            <span class="kpi-sub">22 records (MedDRA PT)</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card period" id="kpi-reporting-period">
+                        <div class="kpi-icon">📆</div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Reporting Period</span>
+                            <span class="kpi-value kpi-period-val" id="kpi-period-val">1 Year (Auto)</span>
+                            <span class="kpi-sub">2024-12-27 &rarr; 2025-12-26</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Middle Row: Architecture Pipeline + Quick Stats -->
+                <div class="grid-2-col">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>🛡️ Regulatory Pipeline Architecture</h2>
+                            <span class="tag tag-blue">Deterministic &bull; Grounded AI</span>
+                        </div>
+                        <div class="pipeline-visual">
+                            <div class="pipeline-step">
+                                <div class="step-badge">1</div>
+                                <div class="step-content">
+                                    <strong>Raw ICSR Dataset</strong>
+                                    <span>1,068 rows &bull; Bisoprolol safety data</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-arrow">&darr;</div>
+                            <div class="pipeline-step">
+                                <div class="step-badge">2</div>
+                                <div class="step-content">
+                                    <strong>Data Ingestion & Normalization</strong>
+                                    <span>Case Deduplication &bull; 1,024 unique cases</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-arrow">&darr;</div>
+                            <div class="pipeline-step">
+                                <div class="step-badge">3</div>
+                                <div class="step-content">
+                                    <strong>Deterministic Python Analytics</strong>
+                                    <span>100% calculation in Pandas &bull; No LLM arithmetic</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-arrow">&darr;</div>
+                            <div class="pipeline-step">
+                                <div class="step-badge">4</div>
+                                <div class="step-content">
+                                    <strong>Traceable Evidence Store</strong>
+                                    <span>80 Evidence items with unique IDs [E001...E080]</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-arrow">&darr;</div>
+                            <div class="pipeline-step">
+                                <div class="step-badge">5</div>
+                                <div class="step-content">
+                                    <strong>Controlled Context Packets + LLM</strong>
+                                    <span>Strict negative constraints &bull; Structured claims</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-arrow">&darr;</div>
+                            <div class="pipeline-step">
+                                <div class="step-badge">6</div>
+                                <div class="step-content">
+                                    <strong>Claim Validation & Human Review</strong>
+                                    <span>Number verification &bull; Approve / Flag / Export</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>📋 Dataset & Integrity Summary</h2>
+                            <span class="tag tag-green">Verified</span>
+                        </div>
+                        <table class="data-table" id="summary-meta-table">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Product Name</strong></td>
+                                    <td>Bisoprolol</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Report Type</strong></td>
+                                    <td>Periodic Adverse Drug Experience Report (PADER)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Dataset Rows</strong></td>
+                                    <td id="meta-total-rows">1,068</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Unique Case Count</strong></td>
+                                    <td id="meta-unique-cases">1,024</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Multi-Reaction Cases</strong></td>
+                                    <td id="meta-multi-rxn">41 cases (>1 reaction record)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dataset SHA-256 Hash</strong></td>
+                                    <td><code id="meta-dataset-hash">da4f5342f0d4cf58...</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>System Organ Class (SOC)</strong></td>
+                                    <td><span class="tag tag-amber">Not in dataset (Explicit disclaimer)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Expectedness (CCDS)</strong></td>
+                                    <td><span class="tag tag-amber">Not supplied (Explicit disclaimer)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>History of Actions</strong></td>
+                                    <td><span class="tag tag-amber">None supplied (Explicit disclaimer)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="actions-group mt-4">
+                            <button class="btn btn-primary" onclick="generateReport()">⚡ Generate Complete PADER Report</button>
+                            <button class="btn btn-secondary" onclick="switchTab('report-generator')">🔎 Review Draft Sections</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ANALYTICS & CHARTS TAB -->
+            <section id="tab-analytics" class="tab-pane">
+                <div class="panel mb-4">
+                    <div class="panel-header">
+                        <h2>📈 Deterministic Safety Analytics</h2>
+                        <p class="panel-sub">Interactive visual exploration of pre-computed epidemiological distributions.</p>
+                    </div>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Case Seriousness Distribution</h3>
+                            <span class="tag tag-blue">Case Level (1,024)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-seriousness"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Age Group Distribution</h3>
+                            <span class="tag tag-blue">Bucketed (Years)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-age"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Sex Distribution</h3>
+                            <span class="tag tag-blue">Demographics</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-sex"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Top 10 MedDRA Preferred Terms (PT)</h3>
+                            <span class="tag tag-purple">Reaction Level (1,068)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-reactions"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Reaction Outcomes Breakdown</h3>
+                            <span class="tag tag-green">Exploded Outcomes</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-outcomes"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Monthly Case Volume Trends</h3>
+                            <span class="tag tag-yellow">13-Month Window</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-trends"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. DATA EXPLORER TAB -->
+            <section id="tab-data-explorer" class="tab-pane">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>🔍 ICSR Safety Data Explorer</h2>
+                        <div class="explorer-controls">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-secondary active" id="btn-view-case" onclick="switchDataView('case')">Case View (1,024)</button>
+                                <button class="btn btn-sm btn-secondary" id="btn-view-reaction" onclick="switchDataView('reaction')">Reaction View (1,068)</button>
+                            </div>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-serious-only" onchange="fetchDataExplorer(1)"> Serious Only
+                            </label>
+                            <input type="text" id="input-search-data" class="input-search" placeholder="Search case ID, reaction, country..." oninput="debounceSearch()">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="data-explorer-table">
+                            <thead>
+                                <tr>
+                                    <th>Case ID</th>
+                                    <th>Seriousness</th>
+                                    <th>Report Date</th>
+                                    <th>Country</th>
+                                    <th>Sex</th>
+                                    <th>Age</th>
+                                    <th>Reaction (MedDRA PT)</th>
+                                    <th>Outcome</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-explorer-tbody">
+                                <tr><td colspan="9" class="text-center">Loading dataset records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-footer">
+                        <span id="pagination-info">Showing 1 to 50 of 1,024 cases</span>
+                        <div class="pagination-buttons">
+                            <button class="btn btn-sm btn-secondary" id="btn-page-prev" onclick="changeDataPage(-1)">&larr; Prev</button>
+                            <span id="pagination-current-page" class="page-badge">Page 1</span>
+                            <button class="btn btn-sm btn-secondary" id="btn-page-next" onclick="changeDataPage(1)">Next &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. EVIDENCE STORE TAB -->
+            <section id="tab-evidence-store" class="tab-pane">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>🔗 Traceable Evidence Store</h2>
+                            <p class="panel-sub">Every numerical statement and metric is backed by a cryptographically traceable evidence object.</p>
+                        </div>
+                        <input type="text" id="input-search-evidence" class="input-search" placeholder="Filter evidence by ID, metric, source..." oninput="filterEvidenceTable()">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="evidence-table">
+                            <thead>
+                                <tr>
+                                    <th>Evidence ID</th>
+                                    <th>Metric Name</th>
+                                    <th>Computed Value</th>
+                                    <th>Level</th>
+                                    <th>Source Column</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                    <th>Trace</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evidence-tbody">
+                                <tr><td colspan="8" class="text-center">Loading evidence store items...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. REPORT GENERATOR & REVIEW TAB -->
+            <section id="tab-report-generator" class="tab-pane">
+                <div class="panel mb-4">
+                    <div class="panel-header">
+                        <div>
+                            <h2>✍️ Human Review & Section Validation</h2>
+                            <p class="panel-sub">Inspect AI-generated or deterministic draft sections, review claim-evidence bindings, approve, flag, or regenerate individual sections.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="generateReport()">⚡ Generate / Refresh All Sections</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="review-sections-container">
+                    <div class="text-center py-8">
+                        <p class="text-muted">Click "Generate Report" to build the 8 PADER report sections.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. FINAL PADER REPORT TAB -->
+            <section id="tab-final-report" class="tab-pane">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>📄 Publication-Ready PADER Report</h2>
+                            <p class="panel-sub">Complete, validated regulatory report ready for submission export.</p>
+                        </div>
+                        <div class="export-buttons">
+                            <a class="btn btn-secondary btn-sm" id="export-md-btn" href="/api/report/export/md" target="_blank">📥 Export Markdown (.md)</a>
+                            <a class="btn btn-secondary btn-sm" id="export-html-btn" href="/api/report/export/html" target="_blank">🌐 Export HTML (.html)</a>
+                            <a class="btn btn-primary btn-sm" id="export-pdf-btn" href="/api/report/export/pdf" target="_blank">📑 Export PDF (.pdf)</a>
+                        </div>
+                    </div>
+
+                    <div id="final-report-view" class="markdown-preview">
+                        <div class="text-center py-8">
+                            <p class="text-muted">Report not yet assembled. Click "Generate Report" above.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. EVALUATION SCORECARD TAB -->
+            <section id="tab-evaluation" class="tab-pane">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>✅ Automated Evaluation Scorecard</h2>
+                            <p class="panel-sub">17-point automated verification against challenge expectations and regulatory guardrails.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="runEvaluation()">🔄 Re-Run Evaluation</button>
+                    </div>
+
+                    <div id="eval-scorecard-container">
+                        <div class="text-center py-8">
+                            <p class="text-muted">Loading evaluation scorecard...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. PROMPT INSPECTOR TAB -->
+            <section id="tab-prompts" class="tab-pane">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>🧠 Prompt & Context Engineering Inspector</h2>
+                        <p class="panel-sub">Full transparency into system prompts, section instructions, and context isolation packets.</p>
+                    </div>
+
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-card-header">
+                                <h3>Global System Prompt & Guardrails</h3>
+                                <span class="tag tag-purple">Mandatory Strict Rules</span>
+                            </div>
+                            <pre class="code-box" id="system-prompt-box">Loading system prompt...</pre>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-card-header">
+                                <h3>Section Instructions & Negative Constraints</h3>
+                                <select id="prompt-section-select" class="input-select" onchange="renderSelectedSectionPrompt()">
+                                    <option value="narrative_summary">2. Narrative Summary and Analysis</option>
+                                    <option value="summary_analysis">3. Summary Analysis of Cases</option>
+                                    <option value="reaction_analysis">4. Reaction / Adverse Event Analysis</option>
+                                    <option value="alert_analysis">5. Serious Cases / 15-Day Alerts</option>
+                                    <option value="trend_analysis">6. Trends and Important Observations</option>
+                                    <option value="history_of_actions">7. History of Actions</option>
+                                    <option value="case_index">8. Case Index / Listing</option>
+                                    <option value="reporting_period">1. Reporting Period</option>
+                                </select>
+                            </div>
+                            <pre class="code-box" id="section-prompt-box">Loading section prompt...</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal: Case Detail Viewer -->
+    <div id="case-detail-modal" class="modal-backdrop" onclick="closeModal(event, 'case-detail-modal')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>🔍 Individual Case Safety Report: <span id="modal-case-id">--</span></h3>
+                <button class="modal-close" onclick="hideModal('case-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-case-body">
+                Loading case details...
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Evidence Lineage Viewer -->
+    <div id="evidence-detail-modal" class="modal-backdrop" onclick="closeModal(event, 'evidence-detail-modal')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>🔗 Evidence Lineage: <span id="modal-evidence-id">--</span></h3>
+                <button class="modal-close" onclick="hideModal('evidence-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-evidence-body">
+                Loading evidence trace...
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

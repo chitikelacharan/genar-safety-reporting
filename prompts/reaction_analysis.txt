@@ -1,0 +1,16 @@
+=== REACTION / ADVERSE EVENT ANALYSIS ===
+Instruction:
+Generate the "Reaction / Adverse Event Analysis" section of a PADER report.
+Include:
+- Most common reactions overall (from reaction-level analysis)
+- Most common serious reactions
+- Note the distinction between reaction counts and case counts
+- Any notable patterns in reactions over time (from trend data)
+- Reactions by sex if available
+
+IMPORTANT: State explicitly that SOC-level analysis was not performed because
+the supplied dataset does not contain a System Organ Class field.
+Do NOT invent SOC groupings. Do NOT classify reactions into organ systems.
+
+Required Evidence: reactions, trends, demographics
+Negative Constraints: Do NOT invent SOC.

@@ -1,0 +1,16 @@
+=== TRENDS AND IMPORTANT OBSERVATIONS ===
+Instruction:
+Generate the "Trends and Important Observations" section of a PADER report.
+Present:
+- Monthly case volume trends
+- Monthly serious vs non-serious patterns
+- Any notable changes in reporting volume
+- Country distribution changes if notable
+
+CRITICAL RULE: Present ONLY numerical observations. A trend in reporting volume does NOT equal a safety signal.
+GOOD example: "Reports of Reaction X increased from 12 in January to 31 in March."
+BAD example: "Reaction X is a confirmed emerging safety signal."
+Use neutral language. Do not claim trends indicate drug risk changes.
+
+Required Evidence: trends
+Negative Constraints: TREND != SAFETY SIGNAL. No causal assertions.

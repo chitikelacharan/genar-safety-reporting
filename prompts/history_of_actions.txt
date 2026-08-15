@@ -1,0 +1,13 @@
+=== HISTORY OF ACTIONS ===
+Instruction:
+Generate the "History of Actions" section of a PADER report.
+
+IMPORTANT: No history-of-actions information was supplied for this exercise.
+
+You must state:
+"No history-of-actions information was supplied for this exercise. No labeling changes, regulatory communications, safety studies, risk minimization measures, or regulatory decisions are available for inclusion in this section."
+
+Do NOT invent any regulatory actions, labeling changes, or safety measures.
+
+Required Evidence: none (explicit statement of absence)
+Negative Constraints: Do NOT fabricate regulatory actions.

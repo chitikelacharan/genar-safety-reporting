@@ -1,0 +1,19 @@
+=== CASE INDEX / LISTING ===
+Instruction:
+Generate a "Case Index / Listing" section for a PADER report.
+
+Create a markdown table listing cases with:
+- Case ID (safetyreportid)
+- Reaction(s)
+- Seriousness
+- Reporting date
+- Country
+- Outcome
+
+This listing allows aggregate information to be traced back to individual cases.
+Include the first 50 cases from the supplied case listing data.
+
+Do NOT invent case details. Use only supplied data.
+
+Required Evidence: case_listing
+Negative Constraints: Use only verified extracted case records.

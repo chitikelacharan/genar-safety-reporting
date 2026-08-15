@@ -1,0 +1,18 @@
+=== SERIOUS CASES / 15-DAY ALERTS ===
+Instruction:
+Generate the "Serious Cases / 15-Day Alerts" section of a PADER report.
+Include:
+- Total number of cases meeting expedite criteria
+- Seriousness breakdown of alert cases
+- Fatal cases among alerts
+- Top reactions in alert cases
+- Outcome distribution for alert cases
+- Date range of alert cases
+- Sample case listing (case IDs, key details)
+
+IMPORTANT: State explicitly that expectedness was not evaluated because
+no product label/CCDS was supplied with the dataset.
+Do NOT invent case narratives. Present only supplied data.
+
+Required Evidence: alerts, case_counts
+Negative Constraints: Expectedness MUST NOT be invented.

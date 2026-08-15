@@ -1,0 +1,671 @@
+{
+  "total_evidence_items": 80,
+  "report_metadata": {
+    "product": "Bisoprolol",
+    "report_type": "PADER",
+    "reporting_period": {
+      "start": "2024-12-27",
+      "end": "2025-12-26",
+      "source_field": "report_date",
+      "determined_from": "data (automatically calculated)"
+    },
+    "dataset_file": "Bisoprolol_icsr_sample_1068rows.xlsx",
+    "total_rows": 1068,
+    "unique_cases": 1024
+  },
+  "by_level": {
+    "dataset": [
+      {
+        "evidence_id": "E001",
+        "metric": "total_rows",
+        "value": 1068,
+        "method": "row_count",
+        "description": "Total number of rows in the dataset"
+      },
+      {
+        "evidence_id": "E075",
+        "metric": "reporting_period_start",
+        "value": "2024-12-27",
+        "method": "min_date",
+        "description": "Start of reporting period (auto-determined)"
+      },
+      {
+        "evidence_id": "E076",
+        "metric": "reporting_period_end",
+        "value": "2025-12-26",
+        "method": "max_date",
+        "description": "End of reporting period (auto-determined)"
+      },
+      {
+        "evidence_id": "E077",
+        "metric": "trend_observation_77",
+        "value": "The highest monthly case volume was 109 cases in 2025-07.",
+        "method": "computed_trend",
+        "description": "The highest monthly case volume was 109 cases in 2025-07."
+      },
+      {
+        "evidence_id": "E078",
+        "metric": "trend_observation_78",
+        "value": "The lowest monthly case volume was 21 cases in 2024-12.",
+        "method": "computed_trend",
+        "description": "The lowest monthly case volume was 21 cases in 2024-12."
+      },
+      {
+        "evidence_id": "E079",
+        "metric": "trend_observation_79",
+        "value": "The average monthly case volume was 78.8 cases.",
+        "method": "computed_trend",
+        "description": "The average monthly case volume was 78.8 cases."
+      },
+      {
+        "evidence_id": "E080",
+        "metric": "trend_observation_80",
+        "value": "Average monthly cases increased by 17.9% from the first half (71.8) to the second half (84.7) of the reporting period.",
+        "method": "computed_trend",
+        "description": "Average monthly cases increased by 17.9% from the first half (71.8) to the second half (84.7) of the reporting period."
+      }
+    ],
+    "case": [
+      {
+        "evidence_id": "E002",
+        "metric": "total_unique_cases",
+        "value": 1024,
+        "method": "unique_count",
+        "description": "Number of unique safety report IDs"
+      },
+      {
+        "evidence_id": "E003",
+        "metric": "serious_cases",
+        "value": 1023,
+        "method": "filtered_count",
+        "description": "Number of cases classified as serious"
+      },
+      {
+        "evidence_id": "E004",
+        "metric": "non_serious_cases",
+        "value": 1,
+        "method": "filtered_count",
+        "description": "Number of cases classified as non-serious"
+      },
+      {
+        "evidence_id": "E005",
+        "metric": "serious_percentage",
+        "value": 99.9,
+        "method": "percentage_calculation",
+        "description": "Percentage of serious cases"
+      },
+      {
+        "evidence_id": "E006",
+        "metric": "non_serious_percentage",
+        "value": 0.1,
+        "method": "percentage_calculation",
+        "description": "Percentage of non-serious cases"
+      },
+      {
+        "evidence_id": "E007",
+        "metric": "multi_reaction_cases",
+        "value": 41,
+        "method": "grouped_count",
+        "description": "Number of cases with more than one reaction"
+      },
+      {
+        "evidence_id": "E008",
+        "metric": "seriousness_death",
+        "value": 67,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Death"
+      },
+      {
+        "evidence_id": "E009",
+        "metric": "seriousness_life-threatening",
+        "value": 105,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Life-threatening"
+      },
+      {
+        "evidence_id": "E010",
+        "metric": "seriousness_hospitalization",
+        "value": 480,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Hospitalization"
+      },
+      {
+        "evidence_id": "E011",
+        "metric": "seriousness_disability",
+        "value": 43,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Disability"
+      },
+      {
+        "evidence_id": "E012",
+        "metric": "seriousness_congenital_anomaly",
+        "value": 7,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Congenital anomaly"
+      },
+      {
+        "evidence_id": "E013",
+        "metric": "seriousness_other_medically_important",
+        "value": 905,
+        "method": "filtered_count",
+        "description": "Cases with seriousness criteria: Other medically important"
+      },
+      {
+        "evidence_id": "E014",
+        "metric": "age_group_0_17",
+        "value": 16,
+        "method": "bucketed_count",
+        "description": "Cases in age group 0-17: 16 (1.6%)"
+      },
+      {
+        "evidence_id": "E015",
+        "metric": "age_group_18_30",
+        "value": 11,
+        "method": "bucketed_count",
+        "description": "Cases in age group 18-30: 11 (1.1%)"
+      },
+      {
+        "evidence_id": "E016",
+        "metric": "age_group_31_45",
+        "value": 36,
+        "method": "bucketed_count",
+        "description": "Cases in age group 31-45: 36 (3.5%)"
+      },
+      {
+        "evidence_id": "E017",
+        "metric": "age_group_46_60",
+        "value": 134,
+        "method": "bucketed_count",
+        "description": "Cases in age group 46-60: 134 (13.1%)"
+      },
+      {
+        "evidence_id": "E018",
+        "metric": "age_group_61_75",
+        "value": 363,
+        "method": "bucketed_count",
+        "description": "Cases in age group 61-75: 363 (35.4%)"
+      },
+      {
+        "evidence_id": "E019",
+        "metric": "age_group_76plus",
+        "value": 380,
+        "method": "bucketed_count",
+        "description": "Cases in age group 76+: 380 (37.1%)"
+      },
+      {
+        "evidence_id": "E020",
+        "metric": "age_group_Unknown",
+        "value": 84,
+        "method": "bucketed_count",
+        "description": "Cases in age group Unknown: 84 (8.2%)"
+      },
+      {
+        "evidence_id": "E021",
+        "metric": "sex_female",
+        "value": 503,
+        "method": "filtered_count",
+        "description": "Female cases: 503 (49.1%)"
+      },
+      {
+        "evidence_id": "E022",
+        "metric": "sex_male",
+        "value": 493,
+        "method": "filtered_count",
+        "description": "Male cases: 493 (48.1%)"
+      },
+      {
+        "evidence_id": "E023",
+        "metric": "sex_unknown",
+        "value": 28,
+        "method": "filtered_count",
+        "description": "Unknown cases: 28 (2.7%)"
+      },
+      {
+        "evidence_id": "E024",
+        "metric": "country_eu",
+        "value": 325,
+        "method": "filtered_count",
+        "description": "Cases from Eu: 325 (31.7%)"
+      },
+      {
+        "evidence_id": "E025",
+        "metric": "country_united_kingdom",
+        "value": 278,
+        "method": "filtered_count",
+        "description": "Cases from United Kingdom: 278 (27.1%)"
+      },
+      {
+        "evidence_id": "E026",
+        "metric": "country_france",
+        "value": 187,
+        "method": "filtered_count",
+        "description": "Cases from France: 187 (18.3%)"
+      },
+      {
+        "evidence_id": "E027",
+        "metric": "country_canada",
+        "value": 55,
+        "method": "filtered_count",
+        "description": "Cases from Canada: 55 (5.4%)"
+      },
+      {
+        "evidence_id": "E028",
+        "metric": "country_italy",
+        "value": 52,
+        "method": "filtered_count",
+        "description": "Cases from Italy: 52 (5.1%)"
+      },
+      {
+        "evidence_id": "E029",
+        "metric": "country_germany",
+        "value": 39,
+        "method": "filtered_count",
+        "description": "Cases from Germany: 39 (3.8%)"
+      },
+      {
+        "evidence_id": "E030",
+        "metric": "country_spain",
+        "value": 26,
+        "method": "filtered_count",
+        "description": "Cases from Spain: 26 (2.5%)"
+      },
+      {
+        "evidence_id": "E031",
+        "metric": "country_poland",
+        "value": 21,
+        "method": "filtered_count",
+        "description": "Cases from Poland: 21 (2.1%)"
+      },
+      {
+        "evidence_id": "E032",
+        "metric": "country_portugal",
+        "value": 9,
+        "method": "filtered_count",
+        "description": "Cases from Portugal: 9 (0.9%)"
+      },
+      {
+        "evidence_id": "E033",
+        "metric": "country_unknown",
+        "value": 7,
+        "method": "filtered_count",
+        "description": "Cases from Unknown: 7 (0.7%)"
+      },
+      {
+        "evidence_id": "E034",
+        "metric": "country_belgium",
+        "value": 4,
+        "method": "filtered_count",
+        "description": "Cases from Belgium: 4 (0.4%)"
+      },
+      {
+        "evidence_id": "E035",
+        "metric": "country_united_states",
+        "value": 4,
+        "method": "filtered_count",
+        "description": "Cases from United States: 4 (0.4%)"
+      },
+      {
+        "evidence_id": "E036",
+        "metric": "country_ie",
+        "value": 3,
+        "method": "filtered_count",
+        "description": "Cases from Ie: 3 (0.3%)"
+      },
+      {
+        "evidence_id": "E037",
+        "metric": "country_ro",
+        "value": 2,
+        "method": "filtered_count",
+        "description": "Cases from Ro: 2 (0.2%)"
+      },
+      {
+        "evidence_id": "E038",
+        "metric": "country_sweden",
+        "value": 2,
+        "method": "filtered_count",
+        "description": "Cases from Sweden: 2 (0.2%)"
+      },
+      {
+        "evidence_id": "E072",
+        "metric": "fatal_cases_by_flag",
+        "value": 67,
+        "method": "filtered_count",
+        "description": "Fatal cases identified via seriousness death flag"
+      },
+      {
+        "evidence_id": "E073",
+        "metric": "alert_cases",
+        "value": 1023,
+        "method": "filtered_count",
+        "description": "Cases meeting expedite criteria (15-day alerts)"
+      },
+      {
+        "evidence_id": "E074",
+        "metric": "alert_fatal",
+        "value": 67,
+        "method": "filtered_count",
+        "description": "Fatal cases among 15-day alert cases"
+      }
+    ],
+    "reaction": [
+      {
+        "evidence_id": "E039",
+        "metric": "total_reaction_rows",
+        "value": 1068,
+        "method": "count",
+        "description": "Total reaction records in the dataset"
+      },
+      {
+        "evidence_id": "E040",
+        "metric": "unique_reactions",
+        "value": 882,
+        "method": "unique_count",
+        "description": "Number of unique reaction terms"
+      },
+      {
+        "evidence_id": "E041",
+        "metric": "top_reaction_1",
+        "value": 22,
+        "method": "frequency_count",
+        "description": "Reaction 'Acute kidney injury': 22 occurrences (2.1%)"
+      },
+      {
+        "evidence_id": "E042",
+        "metric": "top_reaction_2",
+        "value": 12,
+        "method": "frequency_count",
+        "description": "Reaction 'Drug ineffective': 12 occurrences (1.1%)"
+      },
+      {
+        "evidence_id": "E043",
+        "metric": "top_reaction_3",
+        "value": 7,
+        "method": "frequency_count",
+        "description": "Reaction 'Cerebral haemorrhage': 7 occurrences (0.7%)"
+      },
+      {
+        "evidence_id": "E044",
+        "metric": "top_reaction_4",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Reaction 'Hyponatraemia': 6 occurrences (0.6%)"
+      },
+      {
+        "evidence_id": "E045",
+        "metric": "top_reaction_5",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Reaction 'Cholestasis': 6 occurrences (0.6%)"
+      },
+      {
+        "evidence_id": "E046",
+        "metric": "top_reaction_6",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Reaction 'Hypokalaemia': 6 occurrences (0.6%)"
+      },
+      {
+        "evidence_id": "E047",
+        "metric": "top_reaction_7",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Reaction 'Hepatic cytolysis': 5 occurrences (0.5%)"
+      },
+      {
+        "evidence_id": "E048",
+        "metric": "top_reaction_8",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Reaction 'Drug interaction': 5 occurrences (0.5%)"
+      },
+      {
+        "evidence_id": "E049",
+        "metric": "top_reaction_9",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Reaction 'Joint swelling': 5 occurrences (0.5%)"
+      },
+      {
+        "evidence_id": "E050",
+        "metric": "top_reaction_10",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Muscle spasms': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E051",
+        "metric": "top_reaction_11",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Pemphigoid': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E052",
+        "metric": "top_reaction_12",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Cardiogenic shock': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E053",
+        "metric": "top_reaction_13",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Atrioventricular block': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E054",
+        "metric": "top_reaction_14",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Hypotension': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E055",
+        "metric": "top_reaction_15",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Reaction 'Pneumonitis': 4 occurrences (0.4%)"
+      },
+      {
+        "evidence_id": "E056",
+        "metric": "top_serious_reaction_1",
+        "value": 22,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Acute kidney injury': 22 occurrences"
+      },
+      {
+        "evidence_id": "E057",
+        "metric": "top_serious_reaction_2",
+        "value": 12,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Drug ineffective': 12 occurrences"
+      },
+      {
+        "evidence_id": "E058",
+        "metric": "top_serious_reaction_3",
+        "value": 7,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Cerebral haemorrhage': 7 occurrences"
+      },
+      {
+        "evidence_id": "E059",
+        "metric": "top_serious_reaction_4",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Hyponatraemia': 6 occurrences"
+      },
+      {
+        "evidence_id": "E060",
+        "metric": "top_serious_reaction_5",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Cholestasis': 6 occurrences"
+      },
+      {
+        "evidence_id": "E061",
+        "metric": "top_serious_reaction_6",
+        "value": 6,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Hypokalaemia': 6 occurrences"
+      },
+      {
+        "evidence_id": "E062",
+        "metric": "top_serious_reaction_7",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Hepatic cytolysis': 5 occurrences"
+      },
+      {
+        "evidence_id": "E063",
+        "metric": "top_serious_reaction_8",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Drug interaction': 5 occurrences"
+      },
+      {
+        "evidence_id": "E064",
+        "metric": "top_serious_reaction_9",
+        "value": 5,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Joint swelling': 5 occurrences"
+      },
+      {
+        "evidence_id": "E065",
+        "metric": "top_serious_reaction_10",
+        "value": 4,
+        "method": "frequency_count",
+        "description": "Serious reaction 'Muscle spasms': 4 occurrences"
+      }
+    ],
+    "reaction_outcome": [
+      {
+        "evidence_id": "E066",
+        "metric": "outcome_recovered_resolved",
+        "value": 1347,
+        "method": "exploded_count",
+        "description": "Outcome 'Recovered/Resolved': 1347 (37.0%)"
+      },
+      {
+        "evidence_id": "E067",
+        "metric": "outcome_unknown",
+        "value": 1135,
+        "method": "exploded_count",
+        "description": "Outcome 'Unknown': 1135 (31.2%)"
+      },
+      {
+        "evidence_id": "E068",
+        "metric": "outcome_not_recovered_not_resolved",
+        "value": 569,
+        "method": "exploded_count",
+        "description": "Outcome 'Not Recovered/Not Resolved': 569 (15.6%)"
+      },
+      {
+        "evidence_id": "E069",
+        "metric": "outcome_recovering_resolving",
+        "value": 420,
+        "method": "exploded_count",
+        "description": "Outcome 'Recovering/Resolving': 420 (11.5%)"
+      },
+      {
+        "evidence_id": "E070",
+        "metric": "outcome_fatal",
+        "value": 137,
+        "method": "exploded_count",
+        "description": "Outcome 'Fatal': 137 (3.8%)"
+      },
+      {
+        "evidence_id": "E071",
+        "metric": "outcome_recovered_with_sequelae",
+        "value": 34,
+        "method": "exploded_count",
+        "description": "Outcome 'Recovered with Sequelae': 34 (0.9%)"
+      }
+    ]
+  },
+  "metrics": {
+    "total_rows": 1068,
+    "total_unique_cases": 1024,
+    "serious_cases": 1023,
+    "non_serious_cases": 1,
+    "serious_percentage": 99.9,
+    "non_serious_percentage": 0.1,
+    "multi_reaction_cases": 41,
+    "seriousness_death": 67,
+    "seriousness_life-threatening": 105,
+    "seriousness_hospitalization": 480,
+    "seriousness_disability": 43,
+    "seriousness_congenital_anomaly": 7,
+    "seriousness_other_medically_important": 905,
+    "age_group_0_17": 16,
+    "age_group_18_30": 11,
+    "age_group_31_45": 36,
+    "age_group_46_60": 134,
+    "age_group_61_75": 363,
+    "age_group_76plus": 380,
+    "age_group_Unknown": 84,
+    "sex_female": 503,
+    "sex_male": 493,
+    "sex_unknown": 28,
+    "country_eu": 325,
+    "country_united_kingdom": 278,
+    "country_france": 187,
+    "country_canada": 55,
+    "country_italy": 52,
+    "country_germany": 39,
+    "country_spain": 26,
+    "country_poland": 21,
+    "country_portugal": 9,
+    "country_unknown": 7,
+    "country_belgium": 4,
+    "country_united_states": 4,
+    "country_ie": 3,
+    "country_ro": 2,
+    "country_sweden": 2,
+    "total_reaction_rows": 1068,
+    "unique_reactions": 882,
+    "top_reaction_1": 22,
+    "top_reaction_2": 12,
+    "top_reaction_3": 7,
+    "top_reaction_4": 6,
+    "top_reaction_5": 6,
+    "top_reaction_6": 6,
+    "top_reaction_7": 5,
+    "top_reaction_8": 5,
+    "top_reaction_9": 5,
+    "top_reaction_10": 4,
+    "top_reaction_11": 4,
+    "top_reaction_12": 4,
+    "top_reaction_13": 4,
+    "top_reaction_14": 4,
+    "top_reaction_15": 4,
+    "top_serious_reaction_1": 22,
+    "top_serious_reaction_2": 12,
+    "top_serious_reaction_3": 7,
+    "top_serious_reaction_4": 6,
+    "top_serious_reaction_5": 6,
+    "top_serious_reaction_6": 6,
+    "top_serious_reaction_7": 5,
+    "top_serious_reaction_8": 5,
+    "top_serious_reaction_9": 5,
+    "top_serious_reaction_10": 4,
+    "outcome_recovered_resolved": 1347,
+    "outcome_unknown": 1135,
+    "outcome_not_recovered_not_resolved": 569,
+    "outcome_recovering_resolving": 420,
+    "outcome_fatal": 137,
+    "outcome_recovered_with_sequelae": 34,
+    "fatal_cases_by_flag": 67,
+    "alert_cases": 1023,
+    "alert_fatal": 67,
+    "reporting_period_start": "2024-12-27",
+    "reporting_period_end": "2025-12-26",
+    "trend_observation_77": "The highest monthly case volume was 109 cases in 2025-07.",
+    "trend_observation_78": "The lowest monthly case volume was 21 cases in 2024-12.",
+    "trend_observation_79": "The average monthly case volume was 78.8 cases.",
+    "trend_observation_80": "Average monthly cases increased by 17.9% from the first half (71.8) to the second half (84.7) of the reporting period."
+  },
+  "dataset_hash": "da4f5342f0d4cf58",
+  "analysis_version": "1.0",
+  "generated_at": "2026-08-15T10:26:41.017736"
+}

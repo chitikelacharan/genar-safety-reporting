@@ -1,0 +1,73 @@
+=== SECTION INSTRUCTION ===
+Generate the "Narrative Summary and Analysis" section of a PADER report.
+
+This is the main analytical section. Summarize:
+- Total cases received during the reporting period
+- Serious vs non-serious case breakdown
+- 15-day alert cases
+- Major reported reactions (top 5-10)
+- Most common serious reactions
+- Key demographic patterns (age, sex)
+- Geographic distribution
+- Outcome overview
+- Supported numerical observations from trend analysis
+
+Write 3-5 paragraphs of regulatory-style narrative. Reference evidence IDs for every numerical claim.
+
+Do NOT make safety conclusions. Present the data objectively.
+
+=== CONTEXT ENGINEERING TEMPLATE ===
+SECTION: Narrative Summary and Analysis
+
+REPORTING PERIOD: {period_start} to {period_end}
+
+APPROVED ANALYSIS RESULTS:
+Total unique cases: {cases.unique_cases}
+Total rows (reaction records): {cases.total_rows}
+Serious cases: {cases.serious_cases} ({cases.serious_percentage}%)
+Non-serious cases: {cases.non_serious_cases} ({cases.non_serious_percentage}%)
+Multi-reaction cases: {cases.multi_reaction_cases}
+Alert cases (expedite criteria): {alerts.alert_cases}
+Fatal cases (seriousness death flag): {outcomes.fatal_cases_by_seriousness_flag}
+
+SERIOUSNESS CRITERIA (not mutually exclusive):
+{cases.seriousness_criteria}
+
+TOP 10 REACTIONS (reaction-level counts):
+{reactions.top_reactions}
+
+TOP 10 SERIOUS REACTIONS:
+{reactions.top_serious_reactions}
+
+AGE DISTRIBUTION (case-level):
+{demographics.age_groups}
+
+SEX DISTRIBUTION (case-level):
+{demographics.sex}
+
+COUNTRY DISTRIBUTION (case-level, top 10):
+{demographics.country}
+
+OUTCOMES (reaction-level, exploded):
+{outcomes.distribution}
+
+TREND OBSERVATIONS:
+{trends.observations}
+
+EVIDENCE REFERENCES:
+  [E002] total_unique_cases = {cases.unique_cases}
+  [E003] serious_cases = {cases.serious_cases}
+  [E004] non_serious_cases = {cases.non_serious_cases}
+  [E005] serious_percentage = {cases.serious_percentage}
+  [E006] alert_cases = {alerts.alert_cases}
+
+RULES:
+1. Use only supplied evidence.
+2. Do not invent facts or numbers.
+3. Do not perform arithmetic — all numbers are pre-computed.
+4. Do not infer causality.
+5. Do not infer expectedness.
+6. Do not infer SOC.
+7. Do not invent regulatory actions.
+8. Use neutral regulatory language.
+9. Reference evidence IDs [EXXX] for major numerical claims.

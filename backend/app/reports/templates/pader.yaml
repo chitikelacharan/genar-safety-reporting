@@ -1,0 +1,66 @@
+# PADER Report Configuration
+# Supports future expansion to PSUR, PBRER, DSUR, CSR
+
+report_type: PADER
+full_name: Periodic Adverse Drug Experience Report
+
+sections:
+  reporting_period:
+    display_name: "1. Reporting Period"
+    required_analyses:
+      - trends
+    required: true
+
+  narrative_summary:
+    display_name: "2. Narrative Summary and Analysis"
+    required_analyses:
+      - case_counts
+      - demographics
+      - reactions
+      - outcomes
+      - alerts
+      - trends
+    required: true
+
+  summary_analysis:
+    display_name: "3. Summary Analysis of Cases"
+    required_analyses:
+      - case_counts
+      - demographics
+      - reactions
+      - outcomes
+    required: true
+
+  reaction_analysis:
+    display_name: "4. Reaction / Adverse Event Analysis"
+    required_analyses:
+      - reactions
+      - trends
+    required: true
+
+  alert_analysis:
+    display_name: "5. Serious Cases / 15-Day Alerts"
+    required_analyses:
+      - alerts
+      - case_counts
+    required: true
+
+  trend_analysis:
+    display_name: "6. Trends and Important Observations"
+    required_analyses:
+      - trends
+    required: true
+
+  history_of_actions:
+    display_name: "7. History of Actions"
+    required_analyses: []
+    required: true
+
+  case_index:
+    display_name: "8. Case Index / Listing"
+    required_analyses:
+      - case_listing
+    required: true
+
+# Future report types can be added by creating similar YAML files:
+# psur.yaml, pbrer.yaml, dsur.yaml, csr.yaml

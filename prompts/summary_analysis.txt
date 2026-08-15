@@ -1,0 +1,18 @@
+=== SUMMARY ANALYSIS OF CASES ===
+Instruction:
+Generate the "Summary Analysis of Cases" section of a PADER report.
+Present a structured tabular summary covering:
+- Total cases, serious/non-serious breakdown
+- Age group distribution (use the supplied age buckets)
+- Sex distribution
+- Country distribution (top countries)
+- Top reported reactions
+- Seriousness criteria breakdown
+- Outcome distribution
+- Reporter type if available
+- Product indication if available
+Use markdown tables where appropriate. Reference evidence IDs.
+Only include fields that are supported by the supplied data.
+
+Required Evidence: case_counts, demographics, reactions, outcomes, reporter
+Rules: Present data in tables, reference evidence IDs, do not fabricate unsourced columns.
